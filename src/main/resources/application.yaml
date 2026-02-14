@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: scheduler
+  datasource:
+    url: jdbc:postgresql://localhost:5435/scheduler_db
+    username: devLocal
+    password: dev@123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  sql:
+    init:
+      mode: never
+  docker:
+    compose:
+      enabled: false
+
+server:
+  port: 8082
+  servlet:
+      context-path: /api
+
+integrations:
+  wallet-service:
+      url: http://localhost:8081/api
+  subscription-service:
+    url: http://localhost:8080/api
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+management:
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
