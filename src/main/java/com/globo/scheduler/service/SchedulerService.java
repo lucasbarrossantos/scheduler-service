@@ -44,9 +44,6 @@ public class SchedulerService {
         }
     }
 
-    /**
-     * Execute a single job asynchronously
-     */
     public void executeJobAsync(Scheduler job) {
         log.info("Executing job asynchronously: {} [{}]", job.getName(), job.getId());
         job.setStatus(StatusExecution.IN_PROGRESS);
@@ -66,28 +63,23 @@ public class SchedulerService {
         });
     }
 
-    /**
-     * Handle job execution failure
-     */
     private void handleJobFailure(Scheduler job) {
         job.setStatus(StatusExecution.FAILED);
         job.setLastExecutedAt(LocalDateTime.now());
         schedulerRepository.save(job);
     }
 
-    /**
-     * Get a scheduler by its ID
-     */
     public Scheduler getSchedulerById(UUID id) {
         return schedulerRepository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Scheduler not found: " + id));
     }
 
-    /**
-     * Cria ou atualiza um agendamento
-     */
     @Transactional
     public Scheduler saveScheduler(Scheduler scheduler) {
+        Scheduler existing = schedulerRepository.findByUrl(scheduler.getUrl());
+        if (existing != null && !existing.getId().equals(scheduler.getId())) {
+            throw new com.globo.scheduler.exception.RouteAlreadyScheduledException(scheduler.getUrl());
+        }
         return schedulerRepository.save(scheduler);
     }
 }

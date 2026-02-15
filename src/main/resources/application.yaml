@@ -23,13 +23,13 @@ spring:
 server:
   port: 8082
   servlet:
-      context-path: /api
+      context-path: /scheduler-service/api
 
 integrations:
   wallet-service:
-      url: http://localhost:8081/api
+      url: http://localhost:8081/wallet-service/api
   subscription-service:
-    url: http://localhost:8080/api
+    url: http://localhost:8080/subscription-management/api
 
 logging:
   level:

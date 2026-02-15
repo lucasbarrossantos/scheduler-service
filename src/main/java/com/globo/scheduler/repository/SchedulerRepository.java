@@ -11,12 +11,11 @@ import java.util.UUID;
 @Repository
 public interface SchedulerRepository extends JpaRepository<Scheduler, UUID> {
 
-    /**
-     * Find all active jobs without lock (for listing/monitoring)
-     */
     @Query("""
-        SELECT s FROM Scheduler s
-        WHERE s.active = true
-    """)
+                SELECT s FROM Scheduler s
+                WHERE s.active = true
+            """)
     List<Scheduler> findAllActiveJobs();
+
+    Scheduler findByUrl(String url);
 }

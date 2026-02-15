@@ -25,9 +25,6 @@ public class SchedulerManualController {
     private final SchedulerService schedulerService;
     private final SchedulerMapper schedulerMapper;
 
-    /**
-     * Executa manualmente um job pelo ID
-     */
     @PostMapping("/{id}/execute")
     public ResponseEntity<String> executeJobManually(@PathVariable UUID id) {
         log.info("Manual execution requested for job: {}", id);
@@ -41,9 +38,6 @@ public class SchedulerManualController {
         }
     }
 
-    /**
-     * Cria um novo agendamento
-     */
     @PostMapping
     public ResponseEntity<Scheduler> createScheduler(@RequestBody SchedulerRequest request) {
         log.info("Creating new scheduler: {}", request.name());

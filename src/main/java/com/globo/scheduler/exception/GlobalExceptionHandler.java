@@ -55,5 +55,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 
+    @ExceptionHandler(RouteAlreadyScheduledException.class)
+    public ResponseEntity<ErrorResponse> handleRouteAlreadyScheduledException(RouteAlreadyScheduledException ex) {
+        log.error("RouteAlreadyScheduledException: {}", ex.getMessage());
+        ErrorResponse error = new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
     public record ErrorResponse(int status, String message, LocalDateTime timestamp) {}
 }
