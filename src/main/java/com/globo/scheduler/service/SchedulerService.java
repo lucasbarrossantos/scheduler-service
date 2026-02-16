@@ -2,6 +2,7 @@ package com.globo.scheduler.service;
 
 import com.globo.scheduler.domain.Scheduler;
 import com.globo.scheduler.domain.enums.StatusExecution;
+import com.globo.scheduler.exception.RouteAlreadyScheduledException;
 import com.globo.scheduler.repository.SchedulerRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -78,7 +79,7 @@ public class SchedulerService {
     public Scheduler saveScheduler(Scheduler scheduler) {
         Scheduler existing = schedulerRepository.findByUrl(scheduler.getUrl());
         if (existing != null && !existing.getId().equals(scheduler.getId())) {
-            throw new com.globo.scheduler.exception.RouteAlreadyScheduledException(scheduler.getUrl());
+            throw new RouteAlreadyScheduledException(scheduler.getUrl());
         }
         return schedulerRepository.save(scheduler);
     }

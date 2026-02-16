@@ -5,7 +5,8 @@
 O Scheduler Service é uma aplicação Java baseada em Spring Boot, responsável por gerenciar e executar tarefas agendadas de forma confiável e rastreável. O serviço foi projetado para ser escalável, resiliente e facilmente integrável a outros sistemas, seguindo boas práticas de arquitetura e engenharia de software.
 
 ## Principais Funcionalidades
-- **Agendamento manual de tarefas** via API REST
+- **Criação de agendamentos** via API REST
+- **Execução manual de tarefas agendadas**
 - **Persistência de execuções** com status e histórico
 - **Monitoramento e rastreamento** de execuções (OpenTelemetry)
 - **Tratamento global de exceções**
@@ -49,9 +50,10 @@ src/main/java/com/globo/scheduler/
 
 ## Endpoints Principais
 
-- `POST /scheduler/manual` — Agendamento manual de tarefas
-- `GET /scheduler/{id}` — Consulta de execução por ID
+- `POST /schedulers` — Criação de agendamento
+- `POST /schedulers/{id}/execute` — Execução manual de tarefa agendada
 
+> **Nota:** No momento, não há endpoint GET implementado para consulta por ID.
 ## Observabilidade
 - Integração com OpenTelemetry para rastreamento distribuído
 - Logs estruturados com SLF4J
